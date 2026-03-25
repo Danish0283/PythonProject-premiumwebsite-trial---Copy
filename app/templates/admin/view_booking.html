@@ -1,0 +1,85 @@
+{% extends "admin/base.html" %}
+
+{% block title %}View Booking - Chiaro Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <a href="{{ url_for('admin.bookings') }}" style="color: #6B705C; text-decoration: none;">← Back to Bookings</a>
+    <h1>Booking from {{ booking.name }}</h1>
+</div>
+
+<div class="admin-section" style="max-width: 600px;">
+    <div style="padding: 2rem; background: #F5E6D3; border-radius: var(--radius-lg); margin-bottom: 2rem;">
+        <h3 style="margin-bottom: 1.5rem;">{{ booking.name }}</h3>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+            <!-- Left Column -->
+            <div>
+                <div style="margin-bottom: 1.5rem;">
+                    <strong style="color: #6B705C; font-size: 0.85rem; text-transform: uppercase;">Name</strong><br>
+                    <p style="font-size: 1.1rem; margin: 0.5rem 0 0 0;">{{ booking.name }}</p>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <strong style="color: #6B705C; font-size: 0.85rem; text-transform: uppercase;">Email</strong><br>
+                    <p style="font-size: 1rem; margin: 0.5rem 0 0 0;">
+                        <a href="mailto:{{ booking.email }}">{{ booking.email }}</a>
+                    </p>
+                </div>
+
+                <div>
+                    <strong style="color: #6B705C; font-size: 0.85rem; text-transform: uppercase;">Phone</strong><br>
+                    <p style="font-size: 1rem; margin: 0.5rem 0 0 0;">
+                        <a href="tel:{{ booking.phone }}">{{ booking.phone }}</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <div style="margin-bottom: 1.5rem;">
+                    <strong style="color: #6B705C; font-size: 0.85rem; text-transform: uppercase;">Number of Guests</strong><br>
+                    <p style="font-size: 1.1rem; margin: 0.5rem 0 0 0;">{{ booking.guests }}</p>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <strong style="color: #6B705C; font-size: 0.85rem; text-transform: uppercase;">Date</strong><br>
+                    <p style="font-size: 1rem; margin: 0.5rem 0 0 0;">{{ booking.date }}</p>
+                </div>
+
+                <div>
+                    <strong style="color: #6B705C; font-size: 0.85rem; text-transform: uppercase;">Time</strong><br>
+                    <p style="font-size: 1rem; margin: 0.5rem 0 0 0;">{{ booking.time }}</p>
+                </div>
+            </div>
+        </div>
+
+        {% if booking.special_requests %}
+        <div style="background: white; padding: 1rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+            <strong style="color: #6B705C; font-size: 0.85rem; text-transform: uppercase;">Special Requests</strong><br>
+            <p style="white-space: pre-wrap; line-height: 1.6; color: #0F0F0F;">{{ booking.special_requests }}</p>
+        </div>
+        {% endif %}
+
+        <div style="border-top: 1px solid #D4AF37; padding-top: 1rem; color: #6B705C; font-size: 0.9rem;">
+            <strong>Booking Created:</strong> {{ booking.created_at.strftime('%d %B %Y at %I:%M %p') }}
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="display: flex; gap: 1rem;">
+        <a href="mailto:{{ booking.email }}" class="btn btn-primary">
+            <i class="fas fa-envelope"></i> Send Email
+        </a>
+        <a href="tel:{{ booking.phone }}" class="btn btn-secondary">
+            <i class="fas fa-phone"></i> Call
+        </a>
+        <form method="POST" action="{{ url_for('admin.delete_booking', booking_id=booking.id) }}" style="display: inline;" onsubmit="return confirm('Delete this booking?');">
+            <button type="submit" class="btn" style="background: #e74c3c; color: white;">
+                <i class="fas fa-trash"></i> Delete
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

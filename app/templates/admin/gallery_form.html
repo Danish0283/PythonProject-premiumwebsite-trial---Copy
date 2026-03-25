@@ -1,0 +1,81 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Upload Gallery Image - Chiaro Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <h1>Upload Gallery Image</h1>
+</div>
+
+<form method="POST" enctype="multipart/form-data" class="admin-form">
+    {{ form.hidden_tag() }}
+
+    <!-- Title -->
+    <div class="admin-form-group">
+        {{ form.title.label }}
+        {{ form.title(placeholder="Image title (optional)", class="form-input") }}
+        {% if form.title.errors %}
+            <small class="form-error">{{ form.title.errors[0] }}</small>
+        {% endif %}
+    </div>
+
+    <!-- Description -->
+    <div class="admin-form-group">
+        {{ form.description.label }}
+        {{ form.description(placeholder="Image description (optional)", class="form-input") }}
+        {% if form.description.errors %}
+            <small class="form-error">{{ form.description.errors[0] }}</small>
+        {% endif %}
+    </div>
+
+    <!-- Image Type -->
+    <div class="admin-form-group">
+        {{ form.image_type.label }}
+        {{ form.image_type(class="form-input") }}
+        {% if form.image_type.errors %}
+            <small class="form-error">{{ form.image_type.errors[0] }}</small>
+        {% endif %}
+    </div>
+
+    <!-- Image -->
+    <div class="admin-form-group">
+        {{ form.image.label }}
+        {{ form.image(class="form-input") }}
+        {% if form.image.errors %}
+            <small class="form-error">{{ form.image.errors[0] }}</small>
+        {% endif %}
+    </div>
+
+    <!-- Submit -->
+    <div style="display: flex; gap: 1rem;">
+        {{ form.submit(class="btn btn-primary") }}
+        <a href="{{ url_for('admin.gallery_list') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+<style>
+.form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #E8E5DD;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: all var(--transition-normal);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #6B705C;
+    box-shadow: 0 0 0 3px rgba(107, 112, 92, 0.1);
+}
+
+.form-error {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 0.4rem;
+}
+</style>
+{% endblock %}
+

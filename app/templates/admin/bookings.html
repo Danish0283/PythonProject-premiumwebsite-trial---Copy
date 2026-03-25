@@ -1,0 +1,75 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Bookings - Chiaro Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <h1>Table Bookings</h1>
+    <p>Total: {{ bookings.total }}</p>
+</div>
+
+<!-- Bookings List -->
+<div class="admin-section">
+    {% if bookings.items %}
+    <div class="admin-table-container">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Guests</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Booked On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings.items %}
+                <tr>
+                    <td><strong>{{ booking.name }}</strong></td>
+                    <td>{{ booking.phone }}</td>
+                    <td>{{ booking.guests }}</td>
+                    <td>{{ booking.date }}</td>
+                    <td>{{ booking.time }}</td>
+                    <td><small>{{ booking.created_at.strftime('%d %b %Y') }}</small></td>
+                    <td>
+                        <a href="{{ url_for('admin.view_booking', booking_id=booking.id) }}" class="btn btn-sm btn-primary">View</a>
+                        <form method="POST" action="{{ url_for('admin.delete_booking', booking_id=booking.id) }}" style="display: inline;" onsubmit="return confirm('Delete this booking?');">
+                            <button type="submit" class="btn btn-sm" style="background: #e74c3c; color: white;">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No bookings yet.</p>
+    {% endif %}
+</div>
+
+<!-- Pagination -->
+{% if bookings.pages > 1 %}
+<div class="admin-pagination">
+    {% if bookings.has_prev %}
+    <a href="{{ url_for('admin.bookings', page=bookings.prev_num) }}">← Previous</a>
+    {% endif %}
+
+    {% for page_num in bookings.iter_pages() %}
+        {% if page_num %}
+            {% if page_num == bookings.page %}
+            <span class="current">{{ page_num }}</span>
+            {% else %}
+            <a href="{{ url_for('admin.bookings', page=page_num) }}">{{ page_num }}</a>
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+
+    {% if bookings.has_next %}
+    <a href="{{ url_for('admin.bookings', page=bookings.next_num) }}">Next →</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
+

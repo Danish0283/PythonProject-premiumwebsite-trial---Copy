@@ -1,0 +1,157 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard - Chiaro Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <h1>Dashboard</h1>
+    <p>Welcome back! Here's an overview of your restaurant.</p>
+</div>
+
+<!-- Stats Grid -->
+<div class="admin-stats-grid">
+    <!-- Total Menu Items -->
+    <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #6B705C, #D4AF37);">
+            <i class="fas fa-utensils"></i>
+        </div>
+        <div class="stat-content">
+            <h3>Menu Items</h3>
+            <p class="stat-number">{{ stats.total_menu_items }}</p>
+            <small><a href="{{ url_for('admin.menu_list') }}">View Menu →</a></small>
+        </div>
+    </div>
+
+    <!-- Total Gallery -->
+    <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #D4AF37, #6B705C);">
+            <i class="fas fa-image"></i>
+        </div>
+        <div class="stat-content">
+            <h3>Gallery Images</h3>
+            <p class="stat-number">{{ stats.total_gallery_images }}</p>
+            <small><a href="{{ url_for('admin.gallery_list') }}">View Gallery →</a></small>
+        </div>
+    </div>
+
+    <!-- Total Messages -->
+    <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #0F0F0F, #6B705C);">
+            <i class="fas fa-envelope"></i>
+        </div>
+        <div class="stat-content">
+            <h3>Messages</h3>
+            <p class="stat-number">{{ stats.total_messages }}</p>
+            <small>{{ stats.unread_messages }} <strong>unread</strong></small>
+        </div>
+    </div>
+
+    <!-- Total Bookings -->
+    <div class="stat-card">
+        <div class="stat-icon" style="background: linear-gradient(135deg, #6B705C, #0F0F0F);">
+            <i class="fas fa-calendar"></i>
+        </div>
+        <div class="stat-content">
+            <h3>Bookings</h3>
+            <p class="stat-number">{{ stats.total_bookings }}</p>
+            <small><a href="{{ url_for('admin.bookings') }}">View Bookings →</a></small>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="admin-section">
+    <h2>Quick Actions</h2>
+    <div class="admin-actions-grid">
+        <a href="{{ url_for('admin.menu_add') }}" class="action-card">
+            <i class="fas fa-plus-circle"></i>
+            <h3>Add Menu Item</h3>
+            <p>Add new pizza, coffee, or bistro item</p>
+        </a>
+        <a href="{{ url_for('admin.gallery_upload') }}" class="action-card">
+            <i class="fas fa-upload"></i>
+            <h3>Upload Image</h3>
+            <p>Add image to gallery</p>
+        </a>
+        <a href="{{ url_for('admin.messages') }}" class="action-card">
+            <i class="fas fa-inbox"></i>
+            <h3>View Messages</h3>
+            <p>{{ stats.unread_messages }} unread messages</p>
+        </a>
+        <a href="{{ url_for('admin.bookings') }}" class="action-card">
+            <i class="fas fa-calendar-check"></i>
+            <h3>View Bookings</h3>
+            <p>Manage table reservations</p>
+        </a>
+    </div>
+</div>
+
+<!-- Recent Messages -->
+<div class="admin-section">
+    <h2>Recent Messages</h2>
+    {% if stats.recent_messages %}
+    <div class="admin-table-container">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for message in stats.recent_messages %}
+                <tr>
+                    <td><strong>{{ message.name }}</strong></td>
+                    <td>{{ message.email }}</td>
+                    <td>{{ message.message[:50] }}...</td>
+                    <td><small>{{ message.created_at.strftime('%d %b, %I:%M %p') }}</small></td>
+                    <td><a href="{{ url_for('admin.view_message', message_id=message.id) }}" class="btn btn-sm btn-primary">View</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No messages yet.</p>
+    {% endif %}
+</div>
+
+<!-- Recent Bookings -->
+<div class="admin-section">
+    <h2>Recent Bookings</h2>
+    {% if stats.recent_bookings %}
+    <div class="admin-table-container">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Guests</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in stats.recent_bookings %}
+                <tr>
+                    <td><strong>{{ booking.name }}</strong></td>
+                    <td>{{ booking.phone }}</td>
+                    <td>{{ booking.guests }}</td>
+                    <td>{{ booking.date }}</td>
+                    <td>{{ booking.time }}</td>
+                    <td><a href="{{ url_for('admin.view_booking', booking_id=booking.id) }}" class="btn btn-sm btn-primary">View</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No bookings yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,97 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Menu Items - Chiaro Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1>Menu Items</h1>
+            <p>Manage your menu items</p>
+        </div>
+        <a href="{{ url_for('admin.menu_add') }}" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus"></i> Add Item
+        </a>
+    </div>
+</div>
+
+<!-- Filter -->
+<div style="margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+    <a href="{{ url_for('admin.menu_list', category_id='') }}" class="btn {% if not category_id %}btn-primary{% else %}btn-secondary{% endif %}">
+        All Categories
+    </a>
+    {% for category in categories %}
+    <a href="{{ url_for('admin.menu_list', category_id=category.id) }}" class="btn {% if category_id == category.id|string %}btn-primary{% else %}btn-secondary{% endif %}">
+        <i class="fas {{ category.icon }}"></i> {{ category.name }}
+    </a>
+    {% endfor %}
+</div>
+
+<!-- Items List -->
+<div class="admin-section">
+    {% if items.items %}
+    <ul class="admin-list">
+        {% for item in items.items %}
+        <li class="admin-list-item">
+            {% if item.image %}
+                <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.name }}" class="admin-list-item-image">
+            {% else %}
+                <div class="admin-list-item-image" style="background: linear-gradient(135deg, #6B705C, #D4AF37); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-image" style="color: white; font-size: 1.5rem;"></i>
+                </div>
+            {% endif %}
+
+            <div class="admin-list-item-content">
+                <div class="admin-list-item-title">{{ item.name }}</div>
+                <div class="admin-list-item-subtitle">
+                    {% if item.category %}
+                        <i class="fas {{ item.category.icon }}"></i> {{ item.category.name }}
+                    {% endif %}
+                </div>
+                <div class="admin-list-item-subtitle">{{ item.description[:60] }}{% if item.description|length > 60 %}...{% endif %}</div>
+            </div>
+
+            <div class="admin-list-item-price">₹{{ item.price }}</div>
+
+            <div class="admin-list-item-actions">
+                <a href="{{ url_for('admin.menu_edit', item_id=item.id) }}" class="btn btn-sm btn-secondary">
+                    <i class="fas fa-edit"></i> Edit
+                </a>
+                <form method="POST" action="{{ url_for('admin.menu_delete', item_id=item.id) }}" style="display: inline;" onsubmit="return confirm('Are you sure?');">
+                    <button type="submit" class="btn btn-sm" style="background: #e74c3c; color: white;">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </form>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No menu items found.</p>
+    {% endif %}
+</div>
+
+<!-- Pagination -->
+{% if items.pages > 1 %}
+<div class="admin-pagination">
+    {% if items.has_prev %}
+    <a href="{{ url_for('admin.menu_list', page=items.prev_num, category_id=category_id or '') }}">← Previous</a>
+    {% endif %}
+
+    {% for page_num in items.iter_pages() %}
+        {% if page_num %}
+            {% if page_num == items.page %}
+            <span class="current">{{ page_num }}</span>
+            {% else %}
+            <a href="{{ url_for('admin.menu_list', page=page_num, category_id=category_id or '') }}">{{ page_num }}</a>
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+
+    {% if items.has_next %}
+    <a href="{{ url_for('admin.menu_list', page=items.next_num, category_id=category_id or '') }}">Next →</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
+

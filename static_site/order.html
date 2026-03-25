@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chiaro - Premium Pizzeria, Bistro & Coffee in Jaipur">
+    <meta name="theme-color" content="#0F0F0F">
+    <title>Order Online - Chiaro</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    Chiaro
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="nav-buttons">
+                    <a href="book_table.html" class="btn btn-secondary btn-sm">Book Table</a>
+                    <a href="order.html" class="btn btn-primary btn-sm">Order Now</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section style="background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(107, 112, 92, 0.8)), url('https://via.placeholder.com/1200x400'); background-size: cover; background-position: center; color: white; padding: 6rem 0; text-align: center;">
+            <div class="container">
+                <h1>Order Now</h1>
+                <p style="font-size: 1.2rem; color: #F5E6D3;">Place your order and enjoy Chiaro at home</p>
+            </div>
+        </section>
+
+        <!-- Order Section -->
+        <section>
+            <div class="container">
+                <div style="background: var(--gray-light); padding: 3rem; border-radius: var(--radius-lg); text-align: center; margin-bottom: 3rem;">
+                    <h2 style="margin-bottom: 1rem;">Choose Your Delivery Method</h2>
+                    <p style="margin-bottom: 2rem; font-size: 1.1rem;">Browse our menu below and select items to order. We deliver to your doorstep!</p>
+
+                    <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+                        <a href="https://www.swiggy.com" target="_blank" class="btn btn-primary btn-lg">
+                            <i class="fas fa-motorcycle"></i> Order via Swiggy
+                        </a>
+                        <a href="https://www.zomato.com" target="_blank" class="btn btn-primary btn-lg">
+                            <i class="fas fa-motorcycle"></i> Order via Zomato
+                        </a>
+                        <a href="https://www.uber.com" target="_blank" class="btn btn-primary btn-lg">
+                            <i class="fas fa-motorcycle"></i> Order via Uber Eats
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Menu Items -->
+                <div style="margin-top: 3rem;">
+                    <h2 style="text-align: center; margin-bottom: 2rem;">Our Menu</h2>
+
+                    <div class="menu-grid">
+                        <!-- Pizza Items -->
+                        <div class="menu-card">
+                            <div class="menu-card-image" style="background: linear-gradient(135deg, #6B705C, #D4AF37); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-pizza-slice" style="color: white; font-size: 3rem;"></i>
+                            </div>
+                            <div class="menu-card-body">
+                                <span class="menu-card-category">Pizza</span>
+                                <h3 class="menu-card-name">Margherita Pizza</h3>
+                                <p class="menu-card-description">Fresh mozzarella, tomato sauce, basil, and extra virgin olive oil on our signature crust.</p>
+                                <div class="menu-card-footer">
+                                    <span class="menu-card-price">₹299</span>
+                                    <button class="btn btn-sm btn-gold" onclick="addToOrder('Margherita Pizza', 299)">Add</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="menu-card">
+                            <div class="menu-card-image" style="background: linear-gradient(135deg, #6B705C, #D4AF37); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-pizza-slice" style="color: white; font-size: 3rem;"></i>
+                            </div>
+                            <div class="menu-card-body">
+                                <span class="menu-card-category">Pizza</span>
+                                <h3 class="menu-card-name">Pepperoni Pizza</h3>
+                                <p class="menu-card-description">Spicy pepperoni, mozzarella cheese, tomato sauce, and Italian herbs.</p>
+                                <div class="menu-card-footer">
+                                    <span class="menu-card-price">₹349</span>
+                                    <button class="btn btn-sm btn-gold" onclick="addToOrder('Pepperoni Pizza', 349)">Add</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Coffee Items -->
+                        <div class="menu-card">
+                            <div class="menu-card-image" style="background: linear-gradient(135deg, #8B4513, #D4AF37); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-coffee" style="color: white; font-size: 3rem;"></i>
+                            </div>
+                            <div class="menu-card-body">
+                                <span class="menu-card-category">Coffee</span>
+                                <h3 class="menu-card-name">Classic Espresso</h3>
+                                <p class="menu-card-description">Rich, bold espresso shot made from premium Arabica beans, served in a traditional cup.</p>
+                                <div class="menu-card-footer">
+                                    <span class="menu-card-price">₹120</span>
+                                    <button class="btn btn-sm btn-gold" onclick="addToOrder('Classic Espresso', 120)">Add</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="menu-card">
+                            <div class="menu-card-image" style="background: linear-gradient(135deg, #8B4513, #D4AF37); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-coffee" style="color: white; font-size: 3rem;"></i>
+                            </div>
+                            <div class="menu-card-body">
+                                <span class="menu-card-category">Coffee</span>
+                                <h3 class="menu-card-name">Cappuccino</h3>
+                                <p class="menu-card-description">Perfect balance of espresso, steamed milk, and velvety foam, dusted with cocoa.</p>
+                                <div class="menu-card-footer">
+                                    <span class="menu-card-price">₹150</span>
+                                    <button class="btn btn-sm btn-gold" onclick="addToOrder('Cappuccino', 150)">Add</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bistro Items -->
+                        <div class="menu-card">
+                            <div class="menu-card-image" style="background: linear-gradient(135deg, #2F4F2F, #D4AF37); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-utensils" style="color: white; font-size: 3rem;"></i>
+                            </div>
+                            <div class="menu-card-body">
+                                <span class="menu-card-category">Bistro</span>
+                                <h3 class="menu-card-name">Truffle Pasta</h3>
+                                <p class="menu-card-description">Creamy fettuccine pasta with black truffle oil, parmesan, and fresh herbs.</p>
+                                <div class="menu-card-footer">
+                                    <span class="menu-card-price">₹450</span>
+                                    <button class="btn btn-sm btn-gold" onclick="addToOrder('Truffle Pasta', 450)">Add</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="menu-card">
+                            <div class="menu-card-image" style="background: linear-gradient(135deg, #2F4F2F, #D4AF37); display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-leaf" style="color: white; font-size: 3rem;"></i>
+                            </div>
+                            <div class="menu-card-body">
+                                <span class="menu-card-category">Bistro</span>
+                                <h3 class="menu-card-name">Caesar Salad</h3>
+                                <p class="menu-card-description">Crisp romaine lettuce, parmesan cheese, croutons, and our signature Caesar dressing.</p>
+                                <div class="menu-card-footer">
+                                    <span class="menu-card-price">₹280</span>
+                                    <button class="btn btn-sm btn-gold" onclick="addToOrder('Caesar Salad', 280)">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section style="background: var(--primary-dark); color: var(--white);">
+            <div class="container">
+                <h2 style="color: var(--white); text-align: center; margin-bottom: 2rem;">Delivery Information</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Quick Delivery</h3>
+                        <p>30-45 minutes average delivery time across Jaipur</p>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <h3>Fresh Packaging</h3>
+                        <p>Premium packaging ensures your food arrives fresh and hot</p>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Customer Support</h3>
+                        <p>24/7 support for any delivery or order issues</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- About -->
+                <div class="footer-section">
+                    <h4>Chiaro</h4>
+                    <p>Premium pizzeria, bistro & coffee experience in Jaipur's most aesthetic space.</p>
+                    <div class="social-links">
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="book_table.html">Book Table</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hours -->
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <ul style="list-style: none;">
+                        <li>Mon - Fri: 10:00 AM - 11:00 PM</li>
+                        <li>Sat - Sun: 10:00 AM - 12:00 AM</li>
+                        <li style="margin-top: 1rem;">Holiday Timing Available</li>
+                        <li>Call: +91-9999-XXXX-XX</li>
+                    </ul>
+                </div>
+
+                <!-- Location -->
+                <div class="footer-section">
+                    <h4>Location</h4>
+                    <ul style="list-style: none;">
+                        <li><i class="fas fa-map-marker-alt"></i> Jagatpura, Jaipur</li>
+                        <li><i class="fas fa-phone"></i> +91-9999-XXXX-XX</li>
+                        <li><i class="fas fa-envelope"></i> hello@chiaro.in</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chiaro - Pizzeria, Bistro & Coffee. All rights reserved.</p>
+                <p>Designed & Developed with <span style="color: #D4AF37;">♥</span> by Premium Web Design</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    function addToOrder(itemName, price) {
+        alert(`Added "${itemName}" (₹${price}) to your order!\n\nNow proceed to your delivery app to complete the order.`);
+    }
+    </script>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

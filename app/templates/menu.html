@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Menu - Chiaro{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(107, 112, 92, 0.8)), url('https://via.placeholder.com/1200x400'); background-size: cover; background-position: center; color: white; padding: 6rem 0; text-align: center;">
+    <div class="container">
+        <h1>Our Menu</h1>
+        <p style="font-size: 1.2rem; color: #F5E6D3;">Discover our handcrafted pizzas, premium coffee, and bistro delights</p>
+    </div>
+</section>
+
+<!-- Menu Section -->
+<section>
+    <div class="container">
+        <!-- Filter Buttons -->
+        <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;">
+            <a href="{{ url_for('main.menu', category='all') }}" class="btn {% if current_category == 'all' %}btn-primary{% else %}btn-secondary{% endif %}" data-filter="all">
+                All Items
+            </a>
+            {% for category in categories %}
+            <a href="{{ url_for('main.menu', category=category) }}" class="btn {% if current_category == category %}btn-primary{% else %}btn-secondary{% endif %}" data-filter="{{ category }}">
+                {{ category }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid">
+            {% if items %}
+                {% for item in items %}
+                <div class="menu-card">
+                    {% if item.image %}
+                        <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.name }}" class="menu-card-image">
+                    {% else %}
+                        <div class="menu-card-image" style="background: linear-gradient(135deg, #6B705C, #D4AF37); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-image" style="color: white; font-size: 3rem;"></i>
+                        </div>
+                    {% endif %}
+
+                    <div class="menu-card-body">
+                        <span class="menu-card-category">{{ item.category }}</span>
+                        <h3 class="menu-card-name">{{ item.name }}</h3>
+                        <p class="menu-card-description">{{ item.description }}</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">₹{{ item.price }}</span>
+                            <button class="btn btn-sm btn-gold" onclick="addToCart({{ item.id }}, '{{ item.name }}', {{ item.price }})">Add</button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                    <h3>No items in this category yet.</h3>
+                    <p>Check back soon for updates!</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Search Section -->
+<section style="background: var(--gray-light);">
+    <div class="container" style="text-align: center;">
+        <h2 style="margin-bottom: 2rem;">Find What You Love</h2>
+        <div style="max-width: 600px; margin: 0 auto;">
+            <input type="text" id="menu-search" placeholder="Search for pizzas, coffee, or any item..." style="width: 100%; padding: 1rem; border: 1px solid var(--gray-medium); border-radius: var(--radius-md); font-size: 1rem;">
+            <div id="search-results" style="margin-top: 1.5rem;"></div>
+        </div>
+    </div>
+</section>
+
+<style>
+#search-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.search-result {
+    background: white;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.search-result:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.search-result-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.search-result-info {
+    padding: 1rem;
+}
+
+.search-result-info h4 {
+    margin-bottom: 0.5rem;
+}
+
+.search-result-category {
+    font-size: 0.8rem;
+    color: var(--accent-green);
+    font-weight: 600;
+}
+
+.search-result-price {
+    color: var(--highlight-gold);
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    color: var(--gray-dark);
+    padding: 2rem;
+}
+</style>
+
+<script>
+function addToCart(itemId, itemName, price) {
+    // This could be expanded to integrate with a shopping cart system
+    alert(`Added "${itemName}" to cart! (₹${price})`);
+    // In a real system, this would add to cart
+}
+</script>
+{% endblock %}
+

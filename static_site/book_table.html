@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chiaro - Premium Pizzeria, Bistro & Coffee in Jaipur">
+    <meta name="theme-color" content="#0F0F0F">
+    <title>Book a Table - Chiaro</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    Chiaro
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="nav-buttons">
+                    <a href="book_table.html" class="btn btn-secondary btn-sm">Book Table</a>
+                    <a href="order.html" class="btn btn-primary btn-sm">Order Now</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section style="background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(107, 112, 92, 0.8)), url('https://via.placeholder.com/1200x400'); background-size: cover; background-position: center; color: white; padding: 6rem 0; text-align: center;">
+            <div class="container">
+                <h1>Book Your Table</h1>
+                <p style="font-size: 1.2rem; color: #F5E6D3;">Reserve your perfect moment at Chiaro</p>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section>
+            <div class="container">
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <div style="background: var(--gray-light); padding: 3rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+                        <h2 style="text-align: center; margin-bottom: 2rem;">Reserve Your Seat</h2>
+
+                        <form onsubmit="submitBookingForm(event)">
+                            <!-- Name -->
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" placeholder="Enter your full name" class="form-input" required>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="your.email@example.com" class="form-input" required>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Your phone number" class="form-input" required>
+                            </div>
+
+                            <!-- Number of Guests -->
+                            <div class="form-group">
+                                <label for="guests">Number of Guests</label>
+                                <input type="number" id="guests" name="guests" min="1" max="20" value="2" class="form-input" required>
+                            </div>
+
+                            <!-- Date and Time -->
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label for="date">Date</label>
+                                    <input type="date" id="date" name="date" class="form-input" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="time">Time</label>
+                                    <input type="time" id="time" name="time" class="form-input" required>
+                                </div>
+                            </div>
+
+                            <!-- Special Requests -->
+                            <div class="form-group">
+                                <label for="special_requests">Special Requests</label>
+                                <textarea id="special_requests" name="special_requests" placeholder="Any special requests or occasion? (optional)" class="form-input" rows="3"></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                                <i class="fas fa-check-circle"></i> Confirm Booking
+                            </button>
+                        </form>
+
+                        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--gray-dark);">
+                            <i class="fas fa-info-circle"></i> You'll receive a confirmation email shortly
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section style="background: var(--gray-light);">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Why Book With Us?</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h3>Guaranteed Reservation</h3>
+                        <p>Your table is reserved and ready when you arrive.</p>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Instant Confirmation</h3>
+                        <p>Receive immediate email confirmation with all details.</p>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Perfect for Groups</h3>
+                        <p>Book for any group size up to 20 guests easily.</p>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <h3>Special Occasions</h3>
+                        <p>Let us know about celebrations—we make moments special.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- About -->
+                <div class="footer-section">
+                    <h4>Chiaro</h4>
+                    <p>Premium pizzeria, bistro & coffee experience in Jaipur's most aesthetic space.</p>
+                    <div class="social-links">
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="book_table.html">Book Table</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hours -->
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <ul style="list-style: none;">
+                        <li>Mon - Fri: 10:00 AM - 11:00 PM</li>
+                        <li>Sat - Sun: 10:00 AM - 12:00 AM</li>
+                        <li style="margin-top: 1rem;">Holiday Timing Available</li>
+                        <li>Call: +91-9999-XXXX-XX</li>
+                    </ul>
+                </div>
+
+                <!-- Location -->
+                <div class="footer-section">
+                    <h4>Location</h4>
+                    <ul style="list-style: none;">
+                        <li><i class="fas fa-map-marker-alt"></i> Jagatpura, Jaipur</li>
+                        <li><i class="fas fa-phone"></i> +91-9999-XXXX-XX</li>
+                        <li><i class="fas fa-envelope"></i> hello@chiaro.in</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chiaro - Pizzeria, Bistro & Coffee. All rights reserved.</p>
+                <p>Designed & Developed with <span style="color: #D4AF37;">♥</span> by Premium Web Design</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+    .form-input {
+        width: 100%;
+        padding: var(--spacing-md);
+        border: 1px solid var(--gray-medium);
+        border-radius: var(--radius-md);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        transition: all var(--transition-normal);
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: var(--accent-green);
+        box-shadow: 0 0 0 3px rgba(107, 112, 92, 0.1);
+    }
+
+    .form-error {
+        color: #e74c3c;
+        font-size: 0.85rem;
+        display: block;
+        margin-top: 0.4rem;
+    }
+    </style>
+
+    <script>
+    function submitBookingForm(event) {
+        event.preventDefault();
+        alert('Thank you for your booking request! We will confirm your reservation shortly.');
+        event.target.reset();
+    }
+    </script>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

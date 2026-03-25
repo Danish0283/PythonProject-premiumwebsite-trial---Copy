@@ -1,0 +1,65 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Categories - Chiaro Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1>Menu Categories</h1>
+            <p>Manage menu categories</p>
+        </div>
+        <a href="{{ url_for('admin.category_add') }}" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus"></i> Add Category
+        </a>
+    </div>
+</div>
+
+<!-- Categories List -->
+<div class="admin-section">
+    {% if categories %}
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+        {% for category in categories %}
+        <div style="background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-left: 4px solid #6B705C;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">
+                        <i class="{{ category.icon or 'fas fa-folder' }}"></i>
+                    </div>
+                    <h3 style="margin: 0 0 0.5rem 0;">{{ category.name }}</h3>
+                    <p style="margin: 0; color: #5A5A5A; font-size: 0.9rem;">
+                        {{ category.items|length }} items
+                    </p>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="{{ url_for('admin.category_edit', category_id=category.id) }}" class="btn btn-sm btn-secondary" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <form method="POST" action="{{ url_for('admin.category_delete', category_id=category.id) }}" style="display: inline;" onsubmit="return confirm('Delete this category? Make sure it has no items.');">
+                        <button type="submit" class="btn btn-sm" style="background: #e74c3c; color: white;" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            {% if category.description %}
+            <p style="margin: 0; color: #5A5A5A; font-size: 0.9rem; font-style: italic;">
+                {{ category.description }}
+            </p>
+            {% endif %}
+            
+            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #E8E5DD; font-size: 0.85rem; color: #5A5A5A;">
+                Order: {{ category.display_order }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 3rem;">
+        <i class="fas fa-inbox" style="font-size: 3rem; color: #D4AF37; margin-bottom: 1rem; display: block;"></i>
+        <p>No categories found. <a href="{{ url_for('admin.category_add') }}">Create one now</a></p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

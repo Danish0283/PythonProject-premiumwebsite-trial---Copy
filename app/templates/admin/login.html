@@ -1,0 +1,133 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Login - Chiaro Admin{% endblock %}
+
+{% block content %}
+<div class="admin-login-container">
+    <div class="admin-login-box">
+        <div class="admin-login-header">
+            <h1><i class="fas fa-crown"></i> Chiaro Admin</h1>
+            <p>Premium Restaurant Management</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('admin.login') }}" class="admin-login-form">
+            {{ form.hidden_tag() }}
+
+            <!-- Username -->
+            <div class="form-group">
+                {{ form.username.label }}
+                {{ form.username(placeholder="Enter your username", class="form-input") }}
+                {% if form.username.errors %}
+                    <small class="form-error">{{ form.username.errors[0] }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(placeholder="Enter your password", class="form-input") }}
+                {% if form.password.errors %}
+                    <small class="form-error">{{ form.password.errors[0] }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Submit Button -->
+            {{ form.submit(class="btn btn-primary btn-lg") }}
+        </form>
+
+        <p class="admin-login-hint">
+            <i class="fas fa-info-circle"></i> Default Username: admin
+        </p>
+    </div>
+</div>
+
+<style>
+body {
+    background: linear-gradient(135deg, #0F0F0F, #6B705C);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+.admin-login-container {
+    width: 100%;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-login-box {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    padding: 3rem;
+    max-width: 400px;
+    width: 100%;
+}
+
+.admin-login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.admin-login-header h1 {
+    font-family: 'Playfair Display', serif;
+    color: #0F0F0F;
+    margin-bottom: 0.5rem;
+}
+
+.admin-login-header p {
+    color: #6B705C;
+    font-size: 0.9rem;
+}
+
+.admin-login-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.admin-login-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #0F0F0F;
+}
+
+.admin-login-form .form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #E8E5DD;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: all var(--transition-normal);
+}
+
+.admin-login-form .form-input:focus {
+    outline: none;
+    border-color: #6B705C;
+    box-shadow: 0 0 0 3px rgba(107, 112, 92, 0.1);
+}
+
+.admin-login-form .btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+}
+
+.admin-login-hint {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #6B705C;
+}
+
+.form-error {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 0.4rem;
+}
+</style>
+{% endblock content %}

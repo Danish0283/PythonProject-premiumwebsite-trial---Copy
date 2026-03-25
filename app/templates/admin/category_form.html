@@ -1,0 +1,100 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} - Chiaro Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <h1>{{ title }}</h1>
+</div>
+
+<div class="admin-section" style="max-width: 600px;">
+    <form method="POST" class="admin-form">
+        {{ form.hidden_tag() }}
+
+        <!-- Name -->
+        <div class="form-group">
+            {{ form.name.label(class="form-label") }}
+            {{ form.name(class="form-control", placeholder="Enter category name") }}
+            {% if form.name.errors %}
+                <div class="form-error">{{ form.name.errors[0] }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(class="form-control", placeholder="Enter category description (optional)", rows=3) }}
+            {% if form.description.errors %}
+                <div class="form-error">{{ form.description.errors[0] }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Icon -->
+        <div class="form-group">
+            {{ form.icon.label(class="form-label") }}
+            {{ form.icon(class="form-control") }}
+            <small style="color: #5A5A5A; display: block; margin-top: 0.5rem;">
+                Font Awesome icon class (e.g., fas fa-pizza-slice, fas fa-coffee, fas fa-utensils)
+            </small>
+            {% if form.icon.errors %}
+                <div class="form-error">{{ form.icon.errors[0] }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Display Order -->
+        <div class="form-group">
+            {{ form.display_order.label(class="form-label") }}
+            {{ form.display_order(class="form-control", type="number", min="0") }}
+            <small style="color: #5A5A5A; display: block; margin-top: 0.5rem;">
+                Lower number = appears first
+            </small>
+            {% if form.display_order.errors %}
+                <div class="form-error">{{ form.display_order.errors[0] }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Buttons -->
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            {{ form.submit(class="btn btn-primary btn-lg") }}
+            <a href="{{ url_for('admin.categories_list') }}" class="btn btn-secondary btn-lg" style="text-decoration: none;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+<style>
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #0F0F0F;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #E8E5DD;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #6B705C;
+    box-shadow: 0 0 0 3px rgba(107, 112, 92, 0.1);
+}
+
+.form-error {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}
+</style>
+{% endblock %}

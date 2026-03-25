@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+
+{% block title %}View Message - Chiaro Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <a href="{{ url_for('admin.messages') }}" style="color: #6B705C; text-decoration: none;">← Back to Messages</a>
+    <h1>Message from {{ message.name }}</h1>
+</div>
+
+<div class="admin-section" style="max-width: 600px;">
+    <div style="padding: 2rem; background: #F5E6D3; border-radius: var(--radius-lg); margin-bottom: 2rem;">
+        <h3 style="margin-bottom: 1rem;">{{ message.name }}</h3>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+            <div>
+                <strong>Email:</strong><br>
+                <a href="mailto:{{ message.email }}">{{ message.email }}</a>
+            </div>
+            <div>
+                <strong>Phone:</strong><br>
+                {% if message.phone %}
+                    <a href="tel:{{ message.phone }}">{{ message.phone }}</a>
+                {% else %}
+                    <span style="color: #6B705C;">Not provided</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+            <strong>Received:</strong><br>
+            {{ message.created_at.strftime('%d %B %Y at %I:%M %p') }}
+        </div>
+
+        <div style="background: white; padding: 1.5rem; border-radius: var(--radius-md);">
+            <strong>Message:</strong><br>
+            <p style="white-space: pre-wrap; line-height: 1.6; color: #0F0F0F;">{{ message.message }}</p>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="display: flex; gap: 1rem;">
+        <a href="mailto:{{ message.email }}" class="btn btn-primary">
+            <i class="fas fa-reply"></i> Reply
+        </a>
+        <form method="POST" action="{{ url_for('admin.delete_message', message_id=message.id) }}" style="display: inline;" onsubmit="return confirm('Delete this message?');">
+            <button type="submit" class="btn" style="background: #e74c3c; color: white;">
+                <i class="fas fa-trash"></i> Delete
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

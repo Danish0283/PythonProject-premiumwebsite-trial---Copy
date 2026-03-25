@@ -1,0 +1,115 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} - Chiaro Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-header">
+    <h1>{{ title }}</h1>
+</div>
+
+<form method="POST" enctype="multipart/form-data" class="admin-form">
+    {{ form.hidden_tag() }}
+
+    <!-- Name -->
+    <div class="admin-form-group">
+        {{ form.name.label }}
+        {{ form.name(class="form-input") }}
+        {% if form.name.errors %}
+            <small class="form-error">{{ form.name.errors[0] }}</small>
+        {% endif %}
+    </div>
+
+    <!-- Category -->
+    <div class="admin-form-group">
+        {{ form.category.label }}
+        {{ form.category(class="form-input") }}
+        {% if form.category.errors %}
+            <small class="form-error">{{ form.category.errors[0] }}</small>
+        {% endif %}
+    </div>
+
+    <!-- Description -->
+    <div class="admin-form-group">
+        {{ form.description.label }}
+        {{ form.description(class="form-input") }}
+        {% if form.description.errors %}
+            <small class="form-error">{{ form.description.errors[0] }}</small>
+        {% endif %}
+    </div>
+
+    <!-- Price -->
+    <div class="admin-form-group">
+        {{ form.price.label }}
+        {{ form.price(placeholder="e.g., 299", class="form-input") }}
+        {% if form.price.errors %}
+            <small class="form-error">{{ form.price.errors[0] }}</small>
+        {% endif %}
+    </div>
+
+    <!-- Image -->
+    <div class="admin-form-group">
+        {{ form.image.label }}
+        {{ form.image(class="form-input") }}
+        {% if form.image.errors %}
+            <small class="form-error">{{ form.image.errors[0] }}</small>
+        {% endif %}
+        {% if item and item.image %}
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #6B705C;">
+            Current: {{ item.image }}
+        </p>
+        {% endif %}
+    </div>
+
+    <!-- Featured -->
+    <div class="admin-form-group checkbox">
+        {{ form.is_featured() }}
+        {{ form.is_featured.label }}
+    </div>
+
+    <!-- Submit -->
+    <div style="display: flex; gap: 1rem;">
+        {{ form.submit(class="btn btn-primary") }}
+        <a href="{{ url_for('admin.menu_list') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+
+<style>
+.form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #E8E5DD;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: all var(--transition-normal);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #6B705C;
+    box-shadow: 0 0 0 3px rgba(107, 112, 92, 0.1);
+}
+
+.form-error {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 0.4rem;
+}
+
+.checkbox {
+    display: flex !important;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.checkbox input {
+    width: auto !important;
+}
+
+.checkbox label {
+    margin: 0 !important;
+}
+</style>
+{% endblock %}
+

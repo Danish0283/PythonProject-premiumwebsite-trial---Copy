@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Order Online - Chiaro{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(107, 112, 92, 0.8)), url('https://via.placeholder.com/1200x400'); background-size: cover; background-position: center; color: white; padding: 6rem 0; text-align: center;">
+    <div class="container">
+        <h1>Order Now</h1>
+        <p style="font-size: 1.2rem; color: #F5E6D3;">Place your order and enjoy Chiaro at home</p>
+    </div>
+</section>
+
+<!-- Order Section -->
+<section>
+    <div class="container">
+        <div style="background: var(--gray-light); padding: 3rem; border-radius: var(--radius-lg); text-align: center; margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1rem;">Choose Your Delivery Method</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem;">Browse our menu below and select items to order. We deliver to your doorstep!</p>
+
+            <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+                <a href="https://www.swiggy.com" target="_blank" class="btn btn-primary btn-lg">
+                    <i class="fas fa-motorcycle"></i> Order via Swiggy
+                </a>
+                <a href="https://www.zomato.com" target="_blank" class="btn btn-primary btn-lg">
+                    <i class="fas fa-motorcycle"></i> Order via Zomato
+                </a>
+                <a href="https://www.uber.com" target="_blank" class="btn btn-primary btn-lg">
+                    <i class="fas fa-motorcycle"></i> Order via Uber Eats
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Items -->
+        <div style="margin-top: 3rem;">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Our Menu</h2>
+
+            {% if items %}
+            <div class="menu-grid">
+                {% for item in items %}
+                <div class="menu-card">
+                    {% if item.image %}
+                        <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.name }}" class="menu-card-image">
+                    {% else %}
+                        <div class="menu-card-image" style="background: linear-gradient(135deg, #6B705C, #D4AF37); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-image" style="color: white; font-size: 3rem;"></i>
+                        </div>
+                    {% endif %}
+
+                    <div class="menu-card-body">
+                        <span class="menu-card-category">{{ item.category }}</span>
+                        <h3 class="menu-card-name">{{ item.name }}</h3>
+                        <p class="menu-card-description">{{ item.description }}</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">₹{{ item.price }}</span>
+                            <button class="btn btn-sm btn-gold" onclick="addToOrder('{{ item.name }}', {{ item.price }})">Add</button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 3rem;">
+                <p style="font-size: 1.1rem; color: var(--gray-dark);">Menu items coming soon. Please check our partners above for current orders!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Info Section -->
+<section style="background: var(--primary-dark); color: var(--white);">
+    <div class="container">
+        <h2 style="color: var(--white); text-align: center; margin-bottom: 2rem;">Delivery Information</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Quick Delivery</h3>
+                <p>30-45 minutes average delivery time across Jaipur</p>
+            </div>
+
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                    <i class="fas fa-box"></i>
+                </div>
+                <h3>Fresh Packaging</h3>
+                <p>Premium packaging ensures your food arrives fresh and hot</p>
+            </div>
+
+            <div style="text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>Customer Support</h3>
+                <p>24/7 support for any delivery or order issues</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function addToOrder(itemName, price) {
+    alert(`Added "${itemName}" (₹${price}) to your order!\n\nNow proceed to your delivery app to complete the order.`);
+}
+</script>
+
+{% endblock %}
+

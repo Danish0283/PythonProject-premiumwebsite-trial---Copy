@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Book a Table - Chiaro{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(107, 112, 92, 0.8)), url('https://via.placeholder.com/1200x400'); background-size: cover; background-position: center; color: white; padding: 6rem 0; text-align: center;">
+    <div class="container">
+        <h1>Book Your Table</h1>
+        <p style="font-size: 1.2rem; color: #F5E6D3;">Reserve your perfect moment at Chiaro</p>
+    </div>
+</section>
+
+<!-- Booking Section -->
+<section>
+    <div class="container">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div style="background: var(--gray-light); padding: 3rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Reserve Your Seat</h2>
+
+                <form method="POST" action="{{ url_for('main.book_table') }}">
+                    {{ form.hidden_tag() }}
+
+                    <!-- Name -->
+                    <div class="form-group">
+                        {{ form.name.label }}
+                        {{ form.name(placeholder="Enter your full name", class="form-input") }}
+                        {% if form.name.errors %}
+                            <small class="form-error">{{ form.name.errors[0] }}</small>
+                        {% endif %}
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        {{ form.email.label }}
+                        {{ form.email(placeholder="your.email@example.com", class="form-input") }}
+                        {% if form.email.errors %}
+                            <small class="form-error">{{ form.email.errors[0] }}</small>
+                        {% endif %}
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="form-group">
+                        {{ form.phone.label }}
+                        {{ form.phone(placeholder="Your phone number", class="form-input") }}
+                        {% if form.phone.errors %}
+                            <small class="form-error">{{ form.phone.errors[0] }}</small>
+                        {% endif %}
+                    </div>
+
+                    <!-- Number of Guests -->
+                    <div class="form-group">
+                        {{ form.guests.label }}
+                        {{ form.guests(min="1", max="20", class="form-input") }}
+                        {% if form.guests.errors %}
+                            <small class="form-error">{{ form.guests.errors[0] }}</small>
+                        {% endif %}
+                    </div>
+
+                    <!-- Date and Time -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            {{ form.date.label }}
+                            {{ form.date(type="date", class="form-input") }}
+                            {% if form.date.errors %}
+                                <small class="form-error">{{ form.date.errors[0] }}</small>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.time.label }}
+                            {{ form.time(type="time", class="form-input") }}
+                            {% if form.time.errors %}
+                                <small class="form-error">{{ form.time.errors[0] }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Special Requests -->
+                    <div class="form-group">
+                        {{ form.special_requests.label }}
+                        {{ form.special_requests(placeholder="Any special requests or occasion? (optional)", class="form-input") }}
+                        {% if form.special_requests.errors %}
+                            <small class="form-error">{{ form.special_requests.errors[0] }}</small>
+                        {% endif %}
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                        <i class="fas fa-check-circle"></i> Confirm Booking
+                    </button>
+                </form>
+
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--gray-dark);">
+                    <i class="fas fa-info-circle"></i> You'll receive a confirmation email shortly
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Info Section -->
+<section style="background: var(--gray-light);">
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Why Book With Us?</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div style="text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3>Guaranteed Reservation</h3>
+                <p>Your table is reserved and ready when you arrive.</p>
+            </div>
+
+            <div style="text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Instant Confirmation</h3>
+                <p>Receive immediate email confirmation with all details.</p>
+            </div>
+
+            <div style="text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Perfect for Groups</h3>
+                <p>Book for any group size up to 20 guests easily.</p>
+            </div>
+
+            <div style="text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--highlight-gold);">
+                    <i class="fas fa-birthday-cake"></i>
+                </div>
+                <h3>Special Occasions</h3>
+                <p>Let us know about celebrations—we make moments special.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.form-input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid var(--gray-medium);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    transition: all var(--transition-normal);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--accent-green);
+    box-shadow: 0 0 0 3px rgba(107, 112, 92, 0.1);
+}
+
+.form-error {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 0.4rem;
+}
+</style>
+{% endblock %}
+

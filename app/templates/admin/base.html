@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F0F0F">
+    <title>{% block title %}Admin - Chiaro{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="admin-page">
+    <!-- Admin Header -->
+    {% if session.get('admin_id') %}
+    <header class="admin-header">
+        <div class="admin-header-content">
+            <div class="admin-logo">
+                <i class="fas fa-crown"></i> Chiaro Admin
+            </div>
+
+            <div class="admin-user-menu">
+                <span>Welcome, <strong>{{ session.get('admin_username') }}</strong></span>
+                <a href="{{ url_for('admin.logout') }}" class="btn btn-sm btn-secondary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <nav class="admin-nav">
+                <div class="nav-section">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="{{ url_for('admin.dashboard') }}"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Content</h3>
+                    <ul>
+                        <li><a href="{{ url_for('admin.categories_list') }}"><i class="fas fa-folder"></i> Categories</a></li>
+                        <li><a href="{{ url_for('admin.menu_list') }}"><i class="fas fa-utensils"></i> Menu Items</a></li>
+                        <li><a href="{{ url_for('admin.menu_add') }}"><i class="fas fa-plus"></i> Add Item</a></li>
+                        <li><a href="{{ url_for('admin.gallery_list') }}"><i class="fas fa-image"></i> Gallery</a></li>
+                        <li><a href="{{ url_for('admin.gallery_upload') }}"><i class="fas fa-upload"></i> Upload Image</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3>Interactions</h3>
+                    <ul>
+                        <li><a href="{{ url_for('admin.messages') }}"><i class="fas fa-envelope"></i> Messages</a></li>
+                        <li><a href="{{ url_for('admin.bookings') }}"><i class="fas fa-calendar"></i> Bookings</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if session.get('admin_id') %}
+    </div>
+    {% endif %}
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+
